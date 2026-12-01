@@ -27,7 +27,7 @@ This repository contains **zero** hardcoded Google OAuth client IDs, client secr
 ## Installation
 
 ```bash
-pi install git:git@github.com:alehdezp/pi-antigravity
+pi install git:github.com/alehdezp/pi-antigravity
 ```
 
 ## Commands
