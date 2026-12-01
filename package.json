@@ -1,0 +1,42 @@
+{
+  "name": "pi-antigravity",
+  "version": "0.1.0",
+  "description": "Zero-secret Antigravity provider, multi-account OAuth pool, quota dashboard, wire hygiene, and idle-window clock priming for Pi Coding Agent",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alehdezp/pi-antigravity.git"
+  },
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts",
+      "./command-argument-completion.ts"
+    ]
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "antigravity",
+    "oauth",
+    "provider",
+    "multi-account"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": ">=1.5.0",
+    "@earendil-works/pi-coding-agent": ">=1.5.0",
+    "@earendil-works/pi-tui": ">=1.5.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@earendil-works/pi-tui": "1.7.0",
+    "@types/node": "^24.0.0",
+    "typebox": "^1.0.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+client-config.json
+oauth-client.json
+.DS_Store
+*.log
+dist/
