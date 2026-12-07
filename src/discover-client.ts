@@ -200,6 +200,40 @@ function readCachedConfig(
   }
 }
 
+/**
+ * Headless server fallback when no local `agy` binary is installed: accepts a
+ * pre-seeded 0600 `client-config.json` without requiring `{ agyPath, mtimeMs, size }`
+ * binary stat parity.
+ */
+function readHeadlessCachedConfig(cachePath: string): DiscoveredClientConfig | undefined {
+  try {
+    const raw = JSON.parse(readFileSync(cachePath, "utf8")) as Partial<CachedClientConfig>;
+    if (
+      raw.version !== 1 ||
+      typeof raw.clientId !== "string" ||
+      !raw.clientId ||
+      typeof raw.clientSecret !== "string" ||
+      !raw.clientSecret ||
+      typeof raw.endpoint !== "string" ||
+      !raw.endpoint
+    ) {
+      return undefined;
+    }
+    const ua = typeof raw.userAgent === "string" && raw.userAgent ? raw.userAgent : FALLBACK_USER_AGENT;
+    return {
+      clientId: raw.clientId,
+      clientSecret: raw.clientSecret,
+      endpoint: raw.endpoint,
+      host: hostFromEndpoint(raw.endpoint),
+      userAgent: ua,
+      source: "cache",
+      ...(typeof raw.agyPath === "string" && raw.agyPath ? { agyPath: raw.agyPath } : {}),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 function writeCachedConfig(cachePath: string, entry: CachedClientConfig): void {
   const dir = dirname(cachePath);
   const tmp = `${cachePath}.tmp-${process.pid}-${Date.now()}`;
@@ -546,6 +580,8 @@ export function discoverClientConfig(options: DiscoverClientOptions = {}): Disco
         }
       }
     }
+  } else if (useCache) {
+    discovered = readHeadlessCachedConfig(cachePath);
   }
 
   const finalClientId = envClientId || discovered?.clientId || "";
